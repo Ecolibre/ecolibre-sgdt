@@ -78,6 +78,11 @@ Quand une consigne livre ses textes en fichiers, dans une archive :
 
 - chercher l'archive par son nom exact dans le dossier de téléchargement que
   la consigne indique, et s'arrêter si elle manque ou s'il y en a deux ;
+- en session cloud, lire l'archive sur la branche `livraison/` que la consigne
+  nomme, par `git fetch origin <branche>` puis
+  `git cat-file blob FETCH_HEAD:<archive>`, sans fusionner la branche ni la
+  supprimer : elle reste après usage, et Cyril la supprime depuis GitHub quand
+  il le veut (voir `methode-de-travail.md`, "La consigne livrée en fichiers") ;
 - vérifier son empreinte SHA-256 avant toute autre chose ;
 - lister son contenu avant de l'extraire : aucun chemin ne doit sortir de
   son dossier ;
@@ -374,6 +379,13 @@ Ce que Cyril peut lancer seul, et ce qui relève de fuzzy : voir
 ## Règles impératives (modèle de données)
 - **Aucune virgule dans les noms de tableaux kanban ni de pages** : la virgule est
   le délimiteur multi-valeurs partout dans le modèle.
+- **Titre d'une page neuve : tiret simple entouré d'espaces**, jamais de
+  tiret cadratin, entre ses parties, comme dans
+  `Lot 50 - Compléments de la facette végétal`. Décidé par Cyril le
+  17 décembre 2026 et inscrit sur la page du lot 41. Les pages plus anciennes
+  gardent leur tiret cadratin jusqu'à leur renommage par le lot 41 : un lien
+  ou une valeur qui les cite reprend leur titre exact. Une consigne qui ferait
+  créer une page au tiret cadratin se signale avant l'écriture.
 - **Convention de nommage des fichiers média** (appliquée aux 73 photos du
   lot 9) : `ECL-<lieu>-<plante>-<AAAA-MM-JJ>_<nn>.jpg` — tiret entre les
   4 champs principaux (ECL, lieu, plante, date+numéro), underscore à
@@ -783,7 +795,9 @@ sur la banque physique est notée ici. À traiter avec le lot de numérotation.
   recommence pour les nouvelles ; elle ne dit rien des anciennes.
   `git rev-list --count origin/main..<branche>` sur chaque branche distante
   suffit à les contrôler : tout compte non nul signale du travail que `main`
-  ignore.
+  ignore. Les branches `livraison/` font exception : elles ne portent que les
+  archives des consignes d'un lot, sans historique commun avec `main`, et
+  restent après usage.
 - **Rapatrier en début de tâche, systématiquement, et de nouveau si la
   poussée est refusée.** Avant la première écriture d'une tâche, lancer
   `git fetch origin`, puis avancer par `git merge --ff-only origin/main`
